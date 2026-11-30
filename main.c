@@ -2,6 +2,7 @@
 #include<stdlib.h>
 #include<string.h>
 #include<ctype.h>
+#include<stdint.h>
 int main()
 {
 	FILE *cpu=fopen("/proc/cpuinfo","r");
@@ -34,7 +35,7 @@ int main()
 		}
 	}
 	printf("\n");
-	int arr[]={0,0,0,0,0,0};//this will have m0-m4 till 
+	uint32_t arr[]={0,0,0};//this will have m0-m4 till 
 	int j=0;
 	for(int i=0,N=135;i<N;i++)//add buffer and cache 185 char after that strstr sreclaimable 
 	{
@@ -46,26 +47,15 @@ int main()
 	    {
 	        if(r[i]==' '&&r[i+1]=='k')
 	        {
-	            j++;
-	        }
-	    }
-	}
-	char* SR=strstr(r,"SReclaimable:");
-	for(int i=0,S=strlen(SR);i<S;i++)
-	{
-		if(isdigit(SR[i]))
-		{
-			arr[j+1]=arr[j+1]*10 + SR[i] -48;
-		}
-		else
-		{
-			if(SR[i]==' '&& SR[i+1]=='k')
+	        	j++;
+			if(j==3)
 			{
 				break;
 			}
-		}
+			
+	        }
+	    }
 	}
-	//for(int i=0;i<3;i++)
 	//{
 	//	printf("m%i %i\n",i+1,arr[i]);
 	//}
